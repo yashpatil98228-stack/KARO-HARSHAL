@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARO — Kal nahi. Abhi.</title>
+    <meta name="description" content="KARO: A life operating system that fights procrastination at its root. Not tomorrow. Right now.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app">
+
+    <!-- ===== ONBOARDING ===== -->
+    <section id="onboarding" class="screen active">
+        <div class="ob-glow"></div>
+        <div class="ob-inner">
+            <img src="C:\Users\Admint\.gemini\antigravity\brain\271a279a-87d0-4796-9a73-5c60225ca20a\karo_hero_illustration_1775404747889.png"
+                 alt="KARO Hero" class="hero-img">
+            <h1 class="logo-text">KARO</h1>
+            <p class="tagline">Kal nahi. <strong>Abhi.</strong></p>
+            <p class="creator-tag">Created by <span>Harshal Patil</span></p>
+
+            <div class="ob-form">
+                <label class="ob-label">📱 Your Name</label>
+                <input type="text" id="user-name" class="ob-input" placeholder="Enter your name...">
+
+                <label class="ob-label">📞 Phone for Reminders</label>
+                <div class="phone-row">
+                    <select id="country-code" class="ob-select">
+                        <option value="91">🇮🇳 +91</option>
+                        <option value="1">🇺🇸 +1</option>
+                        <option value="44">🇬🇧 +44</option>
+                        <option value="971">🇦🇪 +971</option>
+                        <option value="61">🇦🇺 +61</option>
+                    </select>
+                    <input type="tel" id="user-phone" class="ob-input phone-num" placeholder="9876543210" maxlength="10">
+                </div>
+                <p class="ob-hint">We'll remind you on WhatsApp &amp; SMS when tasks are due.</p>
+
+                <label class="ob-label">🧑 Who are you?</label>
+                <div class="mode-grid">
+                    <button class="mode-card" id="mc-student" onclick="selectMode('student')">
+                        <span class="mc-icon">🎓</span>
+                        <span class="mc-name">Student</span>
+                        <span class="mc-desc">Exam plans & study goals</span>
+                    </button>
+                    <button class="mode-card" id="mc-pro" onclick="selectMode('pro')">
+                        <span class="mc-icon">💼</span>
+                        <span class="mc-name">Professional</span>
+                        <span class="mc-desc">Work deadlines & milestones</span>
+                    </button>
+                    <button class="mode-card" id="mc-parent" onclick="selectMode('parent')">
+                        <span class="mc-icon">🏠</span>
+                        <span class="mc-name">Parent</span>
+                        <span class="mc-desc">Family tasks & schedules</span>
+                    </button>
+                    <button class="mode-card" id="mc-owner" onclick="selectMode('owner')">
+                        <span class="mc-icon">🚀</span>
+                        <span class="mc-name">Business Owner</span>
+                        <span class="mc-desc">Teams, clients & revenue</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="dashboard" class="screen">
+        
+        <!-- MASSIVE ATTRIBUTION -->
+        <div style="text-align: center; padding: 2.5rem 0 1rem; background: var(--bg2); border-bottom: 2px solid var(--primary);">
+            <h1 style="font-size: 3.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 4px; margin:0; background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(247,183,49,0.5));">BY HARSHAL PATIL</h1>
+        </div>
+
+        <!-- Live Clock Bar -->
+        <div class="clock-bar">
+            <div class="clock-left">
+                <div id="live-time" class="live-clock">--:--:--</div>
+                <div id="live-date" class="live-date">Loading...</div>
+            </div>
+            <div class="clock-right">
+                <div class="streak-chip">🔥 <span id="streak-count">0</span> Day Streak</div>
+            </div>
+        </div>
+
+        <!-- Warrior Card -->
+        <div class="warrior-card">
+            <div class="warrior-left">
+                <div class="warrior-wrap" id="warrior-wrap">
+                    <img src="C:\Users\Admint\.gemini\antigravity\brain\271a279a-87d0-4796-9a73-5c60225ca20a\karo_warrior_character_1775404762797.png"
+                         alt="Warrior" id="warrior-sprite">
+                    <div class="warrior-level-badge" id="warrior-level-badge">Lv 1</div>
+                </div>
+            </div>
+            <div class="warrior-right">
+                <div class="warrior-top-row">
+                    <span class="warrior-name" id="warrior-name-display">My Warrior</span>
+                    <span class="warrior-rank-badge" id="warrior-rank-badge">🥉 Rookie</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⚔️ XP</span>
+                    <div class="stat-bar"><div class="stat-fill xp-fill" id="xp-fill"></div></div>
+                    <span class="stat-val" id="xp-val">0/100</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">❤️ HP</span>
+                    <div class="stat-bar"><div class="stat-fill hp-fill" id="hp-fill"></div></div>
+                    <span class="stat-val" id="hp-val">100/100</span>
+                </div>
+                <p class="nudge-text" id="nudge-text">"Abhi shuru karo!"</p>
+                <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem;">
+                    <button class="how-to-play-btn" style="margin-top: 0;" onclick="openGameGuide()">⚔️ How to Play</button>
+                    <button class="how-to-play-btn" style="margin-top: 0;" onclick="switchProfile()">🔄 Switch Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminder Alert Banner -->
+        <div id="reminder-banner" class="reminder-banner hidden">
+            <span id="reminder-text">⚠️ You have pending tasks!</span>
+            <button class="wa-btn" id="wa-btn" onclick="openWhatsApp()">📲 Send Reminder via WhatsApp</button>
+            <button class="sms-btn" id="sms-btn" onclick="openSMS()">✉️ Send SMS</button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <div class="section-header">
+                <div>
+                    <h2 id="tab-title">1 Day Focus</h2>
+                    <p class="tab-sub" id="tab-sub">Your 3 most important tasks</p>
+                </div>
+                <button class="add-fab" id="add-fab-btn" onclick="openModal()">+ Add</button>
+            </div>
+
+            <!-- 1 Day View -->
+            <div id="view-1day" class="tab-view active-view">
+                <div id="tasks-1day" class="task-list"></div>
+                <div class="empty-state" id="empty-1day">
+                    <span>🌅</span>
+                    <p>No tasks yet! Abhi shuru karo — add your 3 focus tasks.</p>
+                </div>
+            </div>
+
+            <!-- 8 Day Week View -->
+            <div id="view-8day" class="tab-view">
+                <div id="week-grid" class="week-grid"></div>
+                <div id="tasks-8day" class="task-list"></div>
+                <div class="empty-state" id="empty-8day">
+                    <span>📅</span>
+                    <p>Your week is empty. Plan it before life does!</p>
+                </div>
+            </div>
+
+            <!-- 30 Day Goal Board -->
+            <div id="view-30day" class="tab-view">
+                <div id="tasks-30day" class="goal-grid"></div>
+                <div class="empty-state" id="empty-30day">
+                    <span>🎯</span>
+                    <p>Set a 30-day goal and watch the AI plan it for you.</p>
+                </div>
+            </div>
+
+            <!-- Daily Habits -->
+            <div id="view-habits" class="tab-view">
+                <div id="habits-list" class="habits-list"></div>
+                <button class="add-habit-btn" onclick="openAddHabitModal()">+ Add Custom Habit</button>
+            </div>
+        </main>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" id="nav-1day" onclick="switchTab('1day')">
+                <span>📌</span><span>1 Day</span>
+            </button>
+            <button class="nav-item" id="nav-8day" onclick="switchTab('8day')">
+                <span>🗓️</span><span>8 Day</span>
+            </button>
+            <button class="nav-item" id="nav-30day" onclick="switchTab('30day')">
+                <span>🎯</span><span>30 Day</span>
+            </button>
+            <button class="nav-item" id="nav-habits" onclick="switchTab('habits')">
+                <span>🔥</span><span>Daily</span>
+            </button>
+        </nav>
+    </section>
+
+</div>
+
+<!-- ===== ADD TASK MODAL ===== -->
+<div id="task-modal" class="modal" onclick="outsideClose(event,'task-modal')">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h3 id="modal-title">Add Goal</h3>
+        <p class="modal-hint" id="modal-hint">Type a task — then pick a date &amp; time to schedule it!</p>
+
+        <textarea id="goal-input" class="goal-input" placeholder="E.g. Study for chemistry exam..."></textarea>
+
+        <!-- Date & Time Row -->
+        <div class="datetime-row">
+            <div class="dt-field">
+                <label class="dt-label">📅 Date</label>
+                <input type="date" id="task-date" class="dt-input">
+            </div>
+            <div class="dt-field">
+                <label class="dt-label">⏰ Time</label>
+                <input type="time" id="task-time" class="dt-input">
+            </div>
+        </div>
+
+        <!-- Priority Selector -->
+        <div class="priority-row">
+            <span class="dt-label">🚦 Priority</span>
+            <div class="priority-chips">
+                <button class="priority-chip chip-low"    id="chip-low"    onclick="setPriority('low')">Low</button>
+                <button class="priority-chip chip-medium selected-chip" id="chip-medium" onclick="setPriority('medium')">Medium</button>
+                <button class="priority-chip chip-high"   id="chip-high"   onclick="setPriority('high')">🔥 High</button>
+            </div>
+        </div>
+
+        <!-- Reminder toggle -->
+        <div class="reminder-toggle-row">
+            <span class="dt-label">🔔 Remind me before task</span>
+            <select id="remind-before" class="dt-input" style="width:auto;padding:0.5rem 0.8rem">
+                <option value="0">At task time</option>
+                <option value="10">10 min before</option>
+                <option value="30" selected>30 min before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+            </select>
+        </div>
+
+        <div id="ai-preview" class="ai-preview hidden"></div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn-primary" onclick="submitGoal()">⚡ Schedule Task!</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADD HABIT MODAL ===== -->
+<div id="habit-modal" class="modal" onclick="outsideClose(event,'habit-modal')">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeHabitModal()">✕</button>
+        <h3>Add New Habit</h3>
+        <input type="text" id="habit-input" class="ob-input" placeholder="E.g. Meditate, Sleep at 10pm..." style="margin-top:1rem">
+        <div class="modal-actions" style="margin-top:1rem">
+            <button class="btn-secondary" onclick="closeHabitModal()">Cancel</button>
+            <button class="btn-primary" onclick="submitHabit()">Add Habit</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== BOSS FIGHT / VICTORY MODAL ===== -->
+<div id="boss-modal" class="modal" onclick="outsideClose(event,'boss-modal')">
+    <div class="modal-box boss-box">
+        <div id="boss-content">
+            <div class="boss-confetti" id="confetti-area"></div>
+            <div class="boss-emoji" id="boss-emoji">🏆</div>
+            <h2 id="boss-title">Victory!</h2>
+            <p id="boss-msg">You completed a 30-day goal! Your Warrior just leveled up!</p>
+            <button class="btn-primary" style="margin-top:1.5rem;width:100%" onclick="closeBossModal()">
+                🎉 Claim Victory!
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== GAME GUIDE MODAL ===== -->
+<div id="game-modal" class="modal" onclick="outsideClose(event,'game-modal')">
+    <div class="modal-box game-guide-box">
+        <button class="modal-close" onclick="closeGameGuide()">✕</button>
+
+        <div class="gg-header">
+            <img src="C:\Users\Admint\.gemini\antigravity\brain\271a279a-87d0-4796-9a73-5c60225ca20a\karo_warrior_character_1775404762797.png"
+                 alt="Warrior" class="gg-warrior-img">
+            <div>
+                <h2 class="gg-title">⚔️ Task Warrior</h2>
+                <p class="gg-subtitle">Turn your tasks into an epic battle!</p>
+            </div>
+        </div>
+
+        <div class="gg-intro">
+            <p>KARO turns your real life into a <strong>role-playing game</strong>. Every task you complete makes your Warrior stronger. Every task you skip makes your Warrior weaker. The goal? Don't just survive — become a <strong>Legend</strong>.</p>
+        </div>
+
+        <div class="gg-sections">
+
+            <!-- XP -->
+            <div class="gg-card gg-xp">
+                <div class="gg-card-icon">⚔️</div>
+                <div class="gg-card-body">
+                    <h4>Earn XP — Level Up!</h4>
+                    <p>Every action you take earns XP for your Warrior:</p>
+                    <div class="gg-reward-list">
+                        <div class="gg-reward"><span class="gg-badge xp">+10 XP</span> Complete a 1-Day or 8-Day task</div>
+                        <div class="gg-reward"><span class="gg-badge xp">+15 XP</span> Tick off a 30-Day milestone</div>
+                        <div class="gg-reward"><span class="gg-badge xp">+20 XP</span> Mark a Daily Habit as done</div>
+                        <div class="gg-reward"><span class="gg-badge xp">+200 XP</span> Finish an entire 30-Day Goal 🏆</div>
+                    </div>
+                    <p class="gg-note">Fill the XP bar to level up! Each level needs 100 XP.</p>
+                </div>
+            </div>
+
+            <!-- HP -->
+            <div class="gg-card gg-hp">
+                <div class="gg-card-icon">❤️</div>
+                <div class="gg-card-body">
+                    <h4>Protect Your HP — Stay Alive!</h4>
+                    <p>Your Warrior has <strong>100 HP</strong>. Lose it all and your Warrior respawns at half health!</p>
+                    <div class="gg-reward-list">
+                        <div class="gg-reward"><span class="gg-badge hp">−5 HP</span> Uncheck a completed task</div>
+                        <div class="gg-reward"><span class="gg-badge hp">−10 HP</span> Miss a day without opening the app</div>
+                        <div class="gg-reward"><span class="gg-badge hp-gain">+3 HP</span> Complete any task</div>
+                        <div class="gg-reward"><span class="gg-badge hp-gain">+5 HP</span> Do a habit or milestone</div>
+                    </div>
+                    <p class="gg-note">💡 Tip: Open the app daily to protect your HP!</p>
+                </div>
+            </div>
+
+            <!-- Ranks -->
+            <div class="gg-card gg-ranks">
+                <div class="gg-card-icon">🏅</div>
+                <div class="gg-card-body">
+                    <h4>Warrior Ranks</h4>
+                    <p>Level up enough times to unlock higher ranks. Each rank shows your discipline!</p>
+                    <div class="gg-rank-list">
+                        <div class="gg-rank-item">
+                            <span class="gg-rank-badge rookie">🥉 Rookie</span>
+                            <span>Levels 1–3 · You just started. Keep going!</span>
+                        </div>
+                        <div class="gg-rank-item">
+                            <span class="gg-rank-badge fighter">🥈 Fighter</span>
+                            <span>Levels 4–7 · You mean business. Strong!</span>
+                        </div>
+                        <div class="gg-rank-item">
+                            <span class="gg-rank-badge champion">🥇 Champion</span>
+                            <span>Levels 8–11 · Unstoppable. Almost there!</span>
+                        </div>
+                        <div class="gg-rank-item">
+                            <span class="gg-rank-badge legend">👑 Legend</span>
+                            <span>Level 12+ · You are the KARO master. Legend!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boss Fight -->
+            <div class="gg-card gg-boss">
+                <div class="gg-card-icon">🐉</div>
+                <div class="gg-card-body">
+                    <h4>Boss Fight — 30-Day Victory!</h4>
+                    <p>When you complete ALL milestones in a <strong>30-Day Goal</strong>, a <strong>Boss Fight</strong> triggers!</p>
+                    <ul class="gg-boss-list">
+                        <li>🎊 <strong>Confetti explosion</strong> fills the screen</li>
+                        <li>⚔️ Your Warrior earns a massive <strong>+200 XP</strong></li>
+                        <li>🏆 A Victory screen appears to celebrate your win</li>
+                        <li>🔼 You will almost certainly <strong>level up</strong> instantly</li>
+                    </ul>
+                    <p class="gg-note">Only 30-Day Goals trigger Boss Fights. Add one now in the 30 Day tab!</p>
+                </div>
+            </div>
+
+            <!-- Streaks -->
+            <div class="gg-card gg-streak">
+                <div class="gg-card-icon">🔥</div>
+                <div class="gg-card-body">
+                    <h4>Daily Streak — Don't Break the Chain!</h4>
+                    <p>Open the app and complete at least one task or habit every day to grow your streak.</p>
+                    <div class="gg-reward-list">
+                        <div class="gg-reward"><span class="gg-badge streak">7 days</span> Week Warrior — you're building a habit!</div>
+                        <div class="gg-reward"><span class="gg-badge streak">30 days</span> Month Master — incredible discipline!</div>
+                        <div class="gg-reward"><span class="gg-badge streak">100 days</span> Unstoppable — you are LEGEND!</div>
+                    </div>
+                    <p class="gg-note">⚠️ Miss a day and your streak resets to 0. Don't let that happen!</p>
+                </div>
+            </div>
+
+            <!-- Quick tips -->
+            <div class="gg-tips">
+                <h4>⚡ Quick Tips to Win</h4>
+                <div class="gg-tip-grid">
+                    <div class="gg-tip">📌 Set your 3 Focus Tasks every morning</div>
+                    <div class="gg-tip">⏰ Always add a time — you'll get reminded!</div>
+                    <div class="gg-tip">🎯 Add one 30-Day Goal to unlock Boss Fights</div>
+                    <div class="gg-tip">💧 Mark habits daily to protect your HP</div>
+                    <div class="gg-tip">🔥 Never skip 2 days in a row — streak dies</div>
+                    <div class="gg-tip">📲 Add your phone to get WhatsApp reminders</div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="btn-primary" style="width:100%;margin-top:1.5rem" onclick="closeGameGuide()">
+            ⚔️ Let's Go — Abhi Karo!
+        </button>
+    </div>
+</div>
+
+<!-- ===== LEVEL UP FLASH ===== -->
+<div id="levelup-toast" class="levelup-toast hidden"></div>
+
+<!-- ===== FULLSCREEN ALERT MODAL ===== -->
+<div id="alert-modal" class="modal" style="z-index: 1000; background: rgba(235,59,90,0.95); backdrop-filter: blur(20px);">
+    <div class="modal-box" style="text-align:center; box-shadow: 0 0 100px rgba(235,59,90,0.8); background: var(--bg); border: 2px solid var(--danger);">
+        <h1 style="font-size: 2.5rem; color: var(--danger); font-weight: 800;">⚠️ TASK DUE NOW!</h1>
+        <h2 id="alert-task-name" style="color: var(--text); margin: 1.5rem 0; font-size: 1.5rem; font-weight: 600;"></h2>
+        <p style="color: var(--text-muted); font-size: 1.2rem; font-weight: 700; letter-spacing: 2px;">KAL NAHI. ABHI.</p>
+        <button class="btn-primary" style="background: var(--danger); color: white; font-size: 1.2rem; padding: 1.2rem; margin-top: 2rem; width: 100%; box-shadow: 0 10px 30px rgba(235,59,90,0.4);" onclick="document.getElementById('alert-modal').classList.remove('open')">⚡ Start Task Now!</button>
+        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1.5rem; font-weight: 600;">A reminder by <span style="color: var(--primary);">Harshal Patil</span></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
